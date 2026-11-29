@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowDown, FileText, Mail, MapPin } from 'lucide-react'
 import { PortraitFrame } from '../components/PortraitFrame.jsx'
 import { Section } from '../components/Section.jsx'
+import { HeroVisual } from '../components/three/HeroVisual.jsx'
 import { getEmail, identity, links } from '../data/site.js'
 
 /**
@@ -62,8 +63,8 @@ export function Hero() {
           transition={photoTransition}
           className="order-1 relative flex items-center justify-center md:order-2 md:col-span-5 md:p-6"
         >
-          {/* Reserved empty space for future 3D scene behind/beside the portrait */}
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0" />
+          {/* Lightweight 3D node-graph centerpiece (with SVG fallback) behind the portrait */}
+          <HeroVisual />
           <div className="relative z-10 w-full">
             <PortraitFrame />
           </div>
