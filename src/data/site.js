@@ -34,18 +34,15 @@ export const links = {
   leetcode: 'https://leetcode.com/u/Harshita_247/',
   codeforces: 'https://codeforces.com/profile/Harshita_jangda',
   codechef: 'https://www.codechef.com/users/harshiita',
-  // PENDING: HackerRank profile URL not provided in brief
-  hackerrank: null,
+  hackerrank: 'https://www.hackerrank.com/profile/harshita_jangra',
   // PENDING: Resume PDF not provided yet
   resume: null,
 }
 
 // Email is stored in two separate parts as a light measure against scrapers, not real security.
 export const contact = {
-  // PENDING: email address not yet confirmed
-  user: null,
-  // PENDING: email domain not yet confirmed
-  domain: null,
+  user: 'hars4969',
+  domain: 'gmail.com',
 }
 
 /**
