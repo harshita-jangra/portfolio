@@ -1,8 +1,8 @@
 import { Footer } from './components/Footer.jsx'
 import { Navbar } from './components/Navbar.jsx'
-import { Section, SectionHeading } from './components/Section.jsx'
 import { useActiveSection } from './hooks/useActiveSection.js'
 import { About } from './sections/About.jsx'
+import { Contact } from './sections/Contact.jsx'
 import { Hero } from './sections/Hero.jsx'
 import { OpenSource } from './sections/OpenSource.jsx'
 import { Profiles } from './sections/Profiles.jsx'
@@ -47,10 +47,7 @@ function App() {
 
         <Profiles />
 
-        {/* temporary shell, replaced in a later prompt */}
-        <Section id="contact">
-          <SectionHeading order={6} title="Contact" />
-        </Section>
+        <Contact />
       </main>
 
       <Footer />
