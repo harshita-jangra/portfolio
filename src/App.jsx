@@ -1,48 +1,74 @@
-import { useTheme } from './hooks/useTheme.js'
+import { Footer } from './components/Footer.jsx'
+import { Navbar } from './components/Navbar.jsx'
+import { Section, SectionHeading } from './components/Section.jsx'
+import { useActiveSection } from './hooks/useActiveSection.js'
 
-// TEMPORARY STYLE CHECK PAGE: will be replaced by the real layout in Prompt 7.
+const NAV_ITEMS = [
+  { id: 'about', label: 'About' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'open-source', label: 'Open Source' },
+  { id: 'profiles', label: 'Profiles' },
+  { id: 'contact', label: 'Contact' },
+]
+
+const SECTION_IDS = ['hero', ...NAV_ITEMS.map((item) => item.id)]
+
 function App() {
-  const { theme, toggleTheme } = useTheme()
-
-  const swatches = [
-    { token: '--bg', className: 'bg-bg' },
-    { token: '--panel', className: 'bg-panel' },
-    { token: '--text', className: 'bg-text' },
-    { token: '--muted', className: 'bg-muted' },
-    { token: '--accent', className: 'bg-accent' },
-  ]
+  const activeSection = useActiveSection(SECTION_IDS)
 
   return (
-    <main className="blueprint-grid min-h-screen bg-bg text-text p-8">
-      <div className="mx-auto max-w-2xl space-y-8">
-        <header className="flex items-center justify-between border-b border-border pb-4">
-          <h1 className="font-heading text-3xl font-bold">Style check</h1>
-          <button
-            type="button"
-            onClick={toggleTheme}
-            className="rounded border border-border bg-panel px-4 py-2 font-mono text-sm text-text hover:text-accent"
-          >
-            Theme: {theme}
-          </button>
-        </header>
+    <div className="min-h-screen bg-bg text-text flex flex-col">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded focus:border focus:border-border focus:bg-panel focus:px-3 focus:py-2 focus:font-mono focus:text-sm focus:text-accent"
+      >
+        Skip to content
+      </a>
 
-        <section className="space-y-2 rounded-lg border border-border bg-panel p-6">
-          <p className="font-heading text-xl font-medium">Heading font sample (Space Grotesk)</p>
-          <p className="font-body text-base">Body font sample (Inter)</p>
-          <p className="font-mono text-sm text-accent">Mono font sample (JetBrains Mono)</p>
-          <p className="font-hand text-2xl text-muted">Handwritten note sample (Caveat)</p>
-        </section>
+      <Navbar navItems={NAV_ITEMS} activeSection={activeSection} />
 
-        <section className="grid grid-cols-2 gap-4 sm:grid-cols-5">
-          {swatches.map((swatch) => (
-            <div key={swatch.token} className="rounded border border-border bg-panel p-3">
-              <div className={`h-12 w-full rounded border border-border ${swatch.className}`} />
-              <p className="mt-2 font-mono text-xs text-muted">{swatch.token}</p>
-            </div>
-          ))}
-        </section>
-      </div>
-    </main>
+      <main id="main-content" className="blueprint-grid flex-1">
+        {/* temporary shell, replaced in a later prompt */}
+        <Section id="hero">
+          <h1 className="font-heading text-3xl font-bold tracking-tight text-text sm:text-4xl">
+            Hero
+          </h1>
+        </Section>
+
+        {/* temporary shell, replaced in a later prompt */}
+        <Section id="about">
+          <SectionHeading order={1} title="About" />
+        </Section>
+
+        {/* temporary shell, replaced in a later prompt */}
+        <Section id="skills">
+          <SectionHeading order={2} title="Skills" />
+        </Section>
+
+        {/* temporary shell, replaced in a later prompt */}
+        <Section id="projects">
+          <SectionHeading order={3} title="Projects" />
+        </Section>
+
+        {/* temporary shell, replaced in a later prompt */}
+        <Section id="open-source">
+          <SectionHeading order={4} title="Open Source" />
+        </Section>
+
+        {/* temporary shell, replaced in a later prompt */}
+        <Section id="profiles">
+          <SectionHeading order={5} title="Profiles" />
+        </Section>
+
+        {/* temporary shell, replaced in a later prompt */}
+        <Section id="contact">
+          <SectionHeading order={6} title="Contact" />
+        </Section>
+      </main>
+
+      <Footer />
+    </div>
   )
 }
 

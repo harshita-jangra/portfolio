@@ -1,0 +1,27 @@
+/**
+ * Shared section wrapper with consistent responsive container width, vertical rhythm,
+ * and scroll-margin-top offset for the sticky navigation bar.
+ */
+export function Section({ id, className = '', children }) {
+  return (
+    <section id={id} className={`scroll-mt-20 py-16 sm:py-20 lg:py-24 ${className}`.trim()}>
+      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">{children}</div>
+    </section>
+  )
+}
+
+/**
+ * Numbered section heading in the Steel Blueprint style.
+ */
+export function SectionHeading({ order, title }) {
+  const formattedOrder = String(order).padStart(2, '0')
+
+  return (
+    <div className="mb-8 border-b border-border pb-4">
+      <p className="font-mono text-xs uppercase tracking-widest text-accent">{formattedOrder}</p>
+      <h2 className="mt-1 font-heading text-2xl font-bold tracking-tight text-text sm:text-3xl">
+        {title}
+      </h2>
+    </div>
+  )
+}
