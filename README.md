@@ -1,16 +1,60 @@
-# React + Vite
+# Harshita Jangra — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Personal developer portfolio of Harshita Jangra, Full Stack Developer — where algorithms meet full stack.
 
-Currently, two official plugins are available:
+**Live site:** URL will be added after deployment.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tech Stack
 
-## React Compiler
+- **UI:** React 18
+- **Build Tool:** Vite
+- **Styling:** Tailwind CSS v4
+- **Animations:** Framer Motion
+- **3D Graphics:** Three.js with React Three Fiber v8
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features
 
-## Expanding the Oxlint configuration
+- Dark and light theme toggle
+- Circuit-board skills section
+- Projects showcase
+- Lightweight 3D hero visual with SVG fallback
+- Reduced-motion support (`prefers-reduced-motion`)
+- Responsive layout across screen sizes
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Project Structure
+
+```text
+├── docs/              # Project planning brief
+├── public/            # Static assets (favicon, apple-touch-icon, robots.txt, 404.html)
+│   └── images/        # Optimized portrait images
+└── src/
+    ├── components/    # Reusable UI, navigation, animations, and 3D scene components
+    │   └── three/     # Hero 3D visual and SVG fallback
+    ├── data/          # Personal content and portfolio data
+    ├── hooks/         # Theme and active-section hooks
+    ├── sections/      # Page sections (Hero, About, Skills, Projects, Open Source, Profiles, Contact)
+    ├── styles/        # Tailwind CSS v4 entry point and Steel Blueprint theme tokens
+    └── utils/         # WebGL detection and profile handle helpers
+```
+
+> **Note:** All personal content shown on the site lives in `src/data/`.
+
+## Running Locally
+
+```bash
+npm install
+npm run dev
+```
+
+Build and preview the production bundle:
+
+```bash
+npm run build
+npm run preview
+```
+
+Run the linter:
+
+```bash
+npm run lint
+```
