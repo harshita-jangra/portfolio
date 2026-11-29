@@ -2,8 +2,7 @@ export const openSource = {
   projectName: 'PivotKit',
   upstreamUrl: 'https://github.com/eizedev/pivotkit',
   forkUrl: 'https://github.com/harshita-jangra/pivotkit',
-  // PENDING: exact release notes link crediting first contributions
-  releaseNotesUrl: null,
+  releaseNotesUrl: 'https://github.com/eizedev/pivotkit/releases/tag/pivotkit-mcp%400.6.0',
   description:
     'Open-source contributions to PivotKit, credited in the project release notes.',
   creditedContributions: [

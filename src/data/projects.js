@@ -37,8 +37,7 @@ export const projects = [
     summary:
       'Web app with home, about, menu, recipe, wishlist, and add-to-cart (add/remove wishlist).',
     features: ['Home, about, menu, and recipe pages', 'Wishlist (add/remove)', 'Add-to-cart'],
-    // PENDING: tech stack not yet confirmed
-    stack: null,
+    stack: ['React', 'React Router', 'Vite', 'CSS'],
     liveUrl: 'https://assignment4-dusky-beta.vercel.app/',
     repoUrl: 'https://github.com/harshita-jangra/assignment4',
     note: null,
