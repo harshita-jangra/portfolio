@@ -1,3 +1,5 @@
+import { Doodle } from './Doodle.jsx'
+
 /**
  * Shared section wrapper with consistent responsive container width, vertical rhythm,
  * and scroll-margin-top offset for the sticky navigation bar.
@@ -11,17 +13,20 @@ export function Section({ id, className = '', children }) {
 }
 
 /**
- * Numbered section heading in the Steel Blueprint style.
+ * Numbered section heading in the Steel Blueprint style with an optional deterministic doodle.
  */
-export function SectionHeading({ order, title }) {
+export function SectionHeading({ order, title, showDoodle = true }) {
   const formattedOrder = String(order).padStart(2, '0')
 
   return (
     <div className="mb-8 border-b border-border pb-4">
       <p className="font-mono text-xs uppercase tracking-widest text-accent">{formattedOrder}</p>
-      <h2 className="mt-1 font-heading text-2xl font-bold tracking-tight text-text sm:text-3xl">
-        {title}
-      </h2>
+      <div className="mt-1 flex items-center gap-3">
+        <h2 className="font-heading text-2xl font-bold tracking-tight text-text sm:text-3xl">
+          {title}
+        </h2>
+        {showDoodle && <Doodle order={order} />}
+      </div>
     </div>
   )
 }

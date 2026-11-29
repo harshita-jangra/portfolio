@@ -1,5 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
 
+const THEME_TRANSITION_CLASS = 'theme-transitioning'
+let themeTransitionTimer = null
+
 function readDomTheme() {
   if (typeof document === 'undefined') return 'dark'
   const current = document.documentElement.getAttribute('data-theme')
@@ -24,8 +27,25 @@ export function useTheme() {
   }, [])
 
   const toggleTheme = useCallback(() => {
+    const root = document.documentElement
+    const reducedMotion =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    if (!reducedMotion) {
+      root.classList.add(THEME_TRANSITION_CLASS)
+      if (themeTransitionTimer) {
+        window.clearTimeout(themeTransitionTimer)
+      }
+      themeTransitionTimer = window.setTimeout(() => {
+        root.classList.remove(THEME_TRANSITION_CLASS)
+        themeTransitionTimer = null
+      }, 260)
+    }
+
     const next = readDomTheme() === 'dark' ? 'light' : 'dark'
-    document.documentElement.setAttribute('data-theme', next)
+    root.setAttribute('data-theme', next)
     try {
       localStorage.setItem('theme', next)
     } catch {

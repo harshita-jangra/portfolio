@@ -225,4 +225,47 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+
+  button:active,
+  a:active {
+    transform: none !important;
+  }
+}
+
+/* Smooth colour transition only while toggling theme (excludes 3D canvas) */
+html.theme-transitioning,
+html.theme-transitioning *:not(canvas) {
+  transition-property: background-color, color, border-color, fill, stroke !important;
+  transition-duration: 250ms !important;
+  transition-timing-function: ease-out !important;
+}
+
+/* Subtle press feedback using transform and opacity only */
+button:not(.portrait-toggle),
+a.rounded {
+  transition-property: transform, opacity, color, background-color, border-color;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+button:not(.portrait-toggle):active,
+a.rounded:active {
+  transform: scale(0.98);
+}
+
+/* Cursor glow orb styling using theme accent tokens */
+.cursor-glow-orb {
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accent) 16%, transparent) 0%,
+    transparent 68%
+  );
+}
+
+[data-theme="light"] .cursor-glow-orb {
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accent) 10%, transparent) 0%,
+    transparent 68%
+  );
 }

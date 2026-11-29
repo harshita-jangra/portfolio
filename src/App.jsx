@@ -1,5 +1,9 @@
+import { CursorGlow } from './components/CursorGlow.jsx'
 import { Footer } from './components/Footer.jsx'
+import { Loader } from './components/Loader.jsx'
 import { Navbar } from './components/Navbar.jsx'
+import { PageTrace } from './components/PageTrace.jsx'
+import { ScrollProgress } from './components/ScrollProgress.jsx'
 import { useActiveSection } from './hooks/useActiveSection.js'
 import { About } from './sections/About.jsx'
 import { Contact } from './sections/Contact.jsx'
@@ -24,17 +28,22 @@ function App() {
   const activeSection = useActiveSection(SECTION_IDS)
 
   return (
-    <div className="min-h-screen bg-bg text-text flex flex-col">
+    <div className="relative flex min-h-screen flex-col bg-bg text-text">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded focus:border focus:border-border focus:bg-panel focus:px-3 focus:py-2 focus:font-mono focus:text-sm focus:text-accent"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:rounded focus:border focus:border-border focus:bg-panel focus:px-3 focus:py-2 focus:font-mono focus:text-sm focus:text-accent"
       >
         Skip to content
       </a>
 
+      <Loader />
+      <ScrollProgress />
+      <CursorGlow />
+      <PageTrace />
+
       <Navbar navItems={NAV_ITEMS} activeSection={activeSection} />
 
-      <main id="main-content" className="blueprint-grid flex-1">
+      <main id="main-content" className="blueprint-grid relative z-10 flex-1">
         <Hero />
 
         <About />
@@ -50,7 +59,9 @@ function App() {
         <Contact />
       </main>
 
-      <Footer />
+      <div className="relative z-10">
+        <Footer />
+      </div>
     </div>
   )
 }
