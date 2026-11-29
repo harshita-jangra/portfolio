@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Menu, Moon, Sun, X } from 'lucide-react'
 import { identity } from '../data/site.js'
 import { useTheme } from '../hooks/useTheme.js'
@@ -11,6 +11,7 @@ const MOBILE_MENU_ID = 'primary-mobile-menu'
 export function Navbar({ navItems, activeSection }) {
   const { theme, toggleTheme } = useTheme()
   const [menuOpen, setMenuOpen] = useState(false)
+  const menuButtonRef = useRef(null)
 
   // Derive initials from identity.name rather than hard-coding them.
   const initials = identity.name
@@ -26,6 +27,7 @@ export function Navbar({ navItems, activeSection }) {
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         setMenuOpen(false)
+        menuButtonRef.current?.focus()
       }
     }
 
@@ -40,11 +42,10 @@ export function Navbar({ navItems, activeSection }) {
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <a
           href="#hero"
-          aria-label={identity.name}
           className="inline-flex min-h-[44px] items-center font-heading text-lg font-bold tracking-tight text-text transition-colors duration-150 hover:text-accent"
         >
           <span className="sm:hidden">{initials}</span>
-          <span className="hidden sm:inline">{identity.name}</span>
+          <span className="sr-only sm:not-sr-only"> {identity.name}</span>
         </a>
 
         <nav aria-label="Primary" className="hidden items-center gap-4 md:flex lg:gap-6">
@@ -70,18 +71,19 @@ export function Navbar({ navItems, activeSection }) {
             type="button"
             onClick={toggleTheme}
             aria-label={themeLabel}
-            className="inline-flex h-11 w-11 items-center justify-center rounded border border-border bg-panel/60 text-text transition-colors duration-150 hover:text-accent"
+            className="inline-flex h-11 w-11 items-center justify-center rounded border border-border-ui bg-panel/60 text-text transition-colors duration-150 hover:text-accent"
           >
             {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
 
           <button
+            ref={menuButtonRef}
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-expanded={menuOpen}
             aria-controls={MOBILE_MENU_ID}
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-11 w-11 items-center justify-center rounded border border-border bg-panel/60 text-text transition-colors duration-150 hover:text-accent md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded border border-border-ui bg-panel/60 text-text transition-colors duration-150 hover:text-accent md:hidden"
           >
             {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>

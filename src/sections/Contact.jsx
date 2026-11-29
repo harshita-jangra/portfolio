@@ -94,7 +94,7 @@ export function Contact() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Open ${item.label} profile (opens in a new tab)`}
-                className="inline-flex min-h-[44px] min-w-[44px] items-center gap-1.5 rounded border border-border bg-bg/70 px-4 py-2.5 font-mono text-xs font-medium text-text transition-colors duration-150 hover:border-accent hover:text-accent"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center gap-1.5 rounded border border-border-ui bg-bg/70 px-4 py-2.5 font-mono text-xs font-medium text-text transition-colors duration-150 hover:border-accent hover:text-accent"
               >
                 <span>{item.label}</span>
                 <ArrowUpRight className="h-3.5 w-3.5 text-accent" aria-hidden="true" />

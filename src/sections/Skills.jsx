@@ -226,8 +226,8 @@ export function Skills() {
                         aria-pressed={isSelected}
                         className={`skill-node inline-flex min-h-[44px] min-w-[44px] items-center gap-2 rounded border px-3.5 py-2 font-mono text-xs transition-colors duration-150 sm:text-sm ${
                           isSelected
-                            ? 'border-accent bg-panel text-accent shadow-[0_0_16px_var(--accent-glow)]'
-                            : 'border-border bg-bg text-text'
+                            ? 'border-accent bg-panel/75 text-accent shadow-[0_0_16px_var(--accent-glow)]'
+                            : 'border-border-ui bg-bg text-text'
                         }`}
                       >
                         <span

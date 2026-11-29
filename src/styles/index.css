@@ -13,6 +13,7 @@
   --muted: #8A9099;
   --accent: #4FA3FF;
   --border: rgba(230, 233, 238, 0.14);
+  --border-ui: rgba(230, 233, 238, 0.45);
   --accent-glow: rgba(79, 163, 255, 0.22);
 }
 
@@ -25,6 +26,7 @@
   --muted: #4E5866;
   --accent: #1D67C2;
   --border: rgba(11, 13, 16, 0.14);
+  --border-ui: rgba(11, 13, 16, 0.46);
   --accent-glow: rgba(31, 111, 209, 0.16);
 }
 
@@ -36,6 +38,7 @@
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-border: var(--border);
+  --color-border-ui: var(--border-ui);
 
   --font-heading: 'Space Grotesk', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, sans-serif;

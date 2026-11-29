@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
-import * as THREE from 'three'
+import { BufferAttribute, BufferGeometry, Color, Object3D, Vector3 } from 'three'
 
 function createSeededRandom(seed) {
   let state = seed >>> 0
@@ -22,7 +22,7 @@ function buildGraphData(nodeCount) {
     const radiusAtY = Math.sqrt(Math.max(0, 1 - y * y))
     const theta = i * 2.399963229728653 + (rand() - 0.5) * 0.45
     const r = 1.45 + rand() * 0.72
-    const position = new THREE.Vector3(
+    const position = new Vector3(
       Math.cos(theta) * radiusAtY * r,
       y * r * 0.92 + (rand() - 0.5) * 0.25,
       Math.sin(theta) * radiusAtY * r,
@@ -107,8 +107,8 @@ function NodeGraphMesh({ nodeCount, palette, allowPointerTilt }) {
   )
 
   const lineGeometry = useMemo(() => {
-    const geometry = new THREE.BufferGeometry()
-    geometry.setAttribute('position', new THREE.BufferAttribute(edgePositions, 3))
+    const geometry = new BufferGeometry()
+    geometry.setAttribute('position', new BufferAttribute(edgePositions, 3))
     return geometry
   }, [edgePositions])
 
@@ -117,7 +117,7 @@ function NodeGraphMesh({ nodeCount, palette, allowPointerTilt }) {
   }, [lineGeometry])
 
   useEffect(() => {
-    const dummy = new THREE.Object3D()
+    const dummy = new Object3D()
 
     if (silverRef.current) {
       silverNodes.forEach((pos, index) => {
@@ -154,10 +154,10 @@ function NodeGraphMesh({ nodeCount, palette, allowPointerTilt }) {
     return () => window.removeEventListener('pointermove', handlePointerMove)
   }, [allowPointerTilt])
 
-  const nodeColor = useMemo(() => new THREE.Color(palette.nodeColor || undefined), [palette.nodeColor])
-  const lineColor = useMemo(() => new THREE.Color(palette.lineColor || undefined), [palette.lineColor])
+  const nodeColor = useMemo(() => new Color(palette.nodeColor || undefined), [palette.nodeColor])
+  const lineColor = useMemo(() => new Color(palette.lineColor || undefined), [palette.lineColor])
   const accentColor = useMemo(
-    () => new THREE.Color(palette.accentColor || undefined),
+    () => new Color(palette.accentColor || undefined),
     [palette.accentColor],
   )
 

@@ -122,7 +122,7 @@ export function ProjectCard({ project, index, shouldReduceMotion }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`View GitHub repository for ${project.title} (opens in a new tab)`}
-                className="inline-flex min-h-[44px] min-w-[44px] items-center gap-1.5 rounded border border-border bg-bg/70 px-4 py-2 font-mono text-xs font-medium text-text transition-colors duration-150 hover:border-accent hover:text-accent"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center gap-1.5 rounded border border-border-ui bg-bg/70 px-4 py-2 font-mono text-xs font-medium text-text transition-colors duration-150 hover:border-accent hover:text-accent"
               >
                 <span>GitHub</span>
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />

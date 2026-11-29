@@ -137,7 +137,7 @@ export function Hero() {
 
             <a
               href="#projects"
-              className="inline-flex min-h-[44px] min-w-[44px] items-center gap-2 rounded border border-border bg-panel/60 px-5 py-2.5 font-mono text-xs font-medium tracking-wide text-text transition-colors duration-150 hover:border-accent hover:text-accent"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center gap-2 rounded border border-border-ui bg-panel/60 px-5 py-2.5 font-mono text-xs font-medium tracking-wide text-text transition-colors duration-150 hover:border-accent hover:text-accent"
             >
               <span>View Projects</span>
               <ArrowDown className="h-4 w-4" aria-hidden="true" />
@@ -148,7 +148,7 @@ export function Hero() {
                 href={links.resume}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] min-w-[44px] items-center gap-2 rounded border border-border bg-panel/60 px-5 py-2.5 font-mono text-xs font-medium tracking-wide text-text transition-colors duration-150 hover:border-accent hover:text-accent"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center gap-2 rounded border border-border-ui bg-panel/60 px-5 py-2.5 font-mono text-xs font-medium tracking-wide text-text transition-colors duration-150 hover:border-accent hover:text-accent"
               >
                 <FileText className="h-4 w-4" aria-hidden="true" />
                 <span>Resume</span>
