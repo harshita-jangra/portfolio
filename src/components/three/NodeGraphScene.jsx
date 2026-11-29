@@ -242,6 +242,7 @@ export default function NodeGraphScene({
         powerPreference: isSmallScreen ? 'low-power' : 'default',
       }}
       onCreated={({ gl }) => {
+        gl.setClearColor(0x000000, 0)
         const canvas = gl.domElement
         const handleContextLost = (event) => {
           event.preventDefault()

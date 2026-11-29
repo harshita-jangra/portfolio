@@ -6,7 +6,7 @@ import { identity } from '../data/site.js'
  */
 export function PortraitFrame() {
   return (
-    <figure className="relative mx-auto w-full max-w-[260px] sm:max-w-[300px] md:max-w-[340px]">
+    <figure className="relative z-10 mx-auto w-full max-w-[260px] sm:max-w-[300px] md:max-w-[340px]">
       {/* Technical blueprint corner registration marks */}
       <span
         aria-hidden="true"
@@ -36,7 +36,7 @@ export function PortraitFrame() {
             height={1333}
             alt={`Portrait of ${identity.name}`}
             loading="eager"
-            fetchpriority="high"
+            fetchPriority="high"
             className="block aspect-[3/4] w-full object-cover object-top"
           />
 

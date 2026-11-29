@@ -138,7 +138,7 @@ export function HeroVisual() {
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden opacity-40 sm:opacity-50 md:opacity-75"
+      className="pointer-events-none absolute inset-0 z-0 overflow-hidden opacity-40 sm:opacity-50 md:opacity-75"
     >
       {show3DScene ? (
         <SceneErrorBoundary fallback={<NodeGraphFallback />} onError={() => setHasError(true)}>
