@@ -132,6 +132,12 @@
     border-color: var(--accent);
     box-shadow: 0 0 14px var(--accent-glow);
   }
+
+  .project-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    box-shadow: 0 0 20px var(--accent-glow);
+  }
 }
 
 @supports (mix-blend-mode: color-dodge) and (mix-blend-mode: screen) and (filter: blur(1px)) {
