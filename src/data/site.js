@@ -33,7 +33,7 @@ export const links = {
   linkedin: 'https://www.linkedin.com/in/harshita-a21b30380/',
   leetcode: 'https://leetcode.com/u/Harshita_247/',
   codeforces: 'https://codeforces.com/profile/Harshita_jangda',
-  codechef: 'https://www.codechef.com/users/harshiita',
+  codechef: 'https://www.codechef.com/users/harshiita_06',
   hackerrank: 'https://www.hackerrank.com/profile/harshita_jangra',
   // PENDING: Resume PDF not provided yet
   resume: null,
