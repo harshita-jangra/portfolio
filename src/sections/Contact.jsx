@@ -62,7 +62,7 @@ export function Contact() {
         />
 
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-          <div className="max-w-xl">
+          <div className="max-w-xl min-w-0 break-words">
             <p className="font-mono text-xs uppercase tracking-widest text-accent">
               {identity.location}
             </p>
@@ -80,7 +80,7 @@ export function Contact() {
                 type="button"
                 onClick={handleEmailClick}
                 aria-label="Send an email"
-                className="inline-flex items-center gap-2 rounded border border-accent bg-accent px-5 py-2.5 font-mono text-xs font-medium tracking-wide text-bg transition-opacity duration-150 hover:opacity-90"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center gap-2 rounded border border-accent bg-accent px-5 py-2.5 font-mono text-xs font-medium tracking-wide text-bg transition-opacity duration-150 hover:opacity-90"
               >
                 <Mail className="h-4 w-4" aria-hidden="true" />
                 <span>Send an email</span>
@@ -94,7 +94,7 @@ export function Contact() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Open ${item.label} profile (opens in a new tab)`}
-                className="inline-flex items-center gap-1.5 rounded border border-border bg-bg/70 px-4 py-2.5 font-mono text-xs font-medium text-text transition-colors duration-150 hover:border-accent hover:text-accent"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center gap-1.5 rounded border border-border bg-bg/70 px-4 py-2.5 font-mono text-xs font-medium text-text transition-colors duration-150 hover:border-accent hover:text-accent"
               >
                 <span>{item.label}</span>
                 <ArrowUpRight className="h-3.5 w-3.5 text-accent" aria-hidden="true" />

@@ -33,7 +33,7 @@ export function ProjectCard({ project, index, shouldReduceMotion }) {
   return (
     <motion.article
       {...motionProps}
-      className="project-card relative flex h-full flex-col rounded-xl border border-border bg-panel/50 p-6 transition-[transform,border-color,box-shadow] duration-200"
+      className="project-card relative flex h-full min-w-0 flex-col break-words rounded-xl border border-border bg-panel/50 p-6 transition-[transform,border-color,box-shadow] duration-200"
     >
       {/* Drawing sheet header strip */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
@@ -109,7 +109,7 @@ export function ProjectCard({ project, index, shouldReduceMotion }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Open live demo for ${project.title} (opens in a new tab)`}
-                className="inline-flex items-center gap-1.5 rounded border border-accent bg-accent px-3.5 py-1.5 font-mono text-xs font-medium text-bg transition-opacity duration-150 hover:opacity-90"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center gap-1.5 rounded border border-accent bg-accent px-4 py-2 font-mono text-xs font-medium text-bg transition-opacity duration-150 hover:opacity-90"
               >
                 <span>Live demo</span>
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -122,7 +122,7 @@ export function ProjectCard({ project, index, shouldReduceMotion }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`View GitHub repository for ${project.title} (opens in a new tab)`}
-                className="inline-flex items-center gap-1.5 rounded border border-border bg-bg/70 px-3.5 py-1.5 font-mono text-xs font-medium text-text transition-colors duration-150 hover:border-accent hover:text-accent"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center gap-1.5 rounded border border-border bg-bg/70 px-4 py-2 font-mono text-xs font-medium text-text transition-colors duration-150 hover:border-accent hover:text-accent"
               >
                 <span>GitHub</span>
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />

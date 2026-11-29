@@ -132,8 +132,8 @@ export function Skills() {
             className="relative flex flex-col gap-4 md:flex-row md:items-start md:gap-0"
           >
             {/* Group label chip */}
-            <div className="flex shrink-0 items-center md:w-52">
-              <span className="inline-flex items-center gap-2 rounded border border-accent/40 bg-panel/60 px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-accent">
+            <div className="flex min-w-0 shrink-0 items-center md:w-52">
+              <span className="inline-flex max-w-full flex-wrap items-center gap-2 rounded border border-accent/40 bg-panel/60 px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-accent">
                 <span aria-hidden="true" className="h-2 w-2 rounded-full bg-accent" />
                 {group.category}
               </span>
@@ -160,7 +160,7 @@ export function Skills() {
             </div>
 
             {/* Mobile vertical SVG trace + stacked nodes; Desktop horizontal bus + wrapped nodes */}
-            <div className="relative flex-1 pl-6 md:pl-0">
+            <div className="relative min-w-0 flex-1 pl-6 md:pl-0">
               {/* Mobile vertical PCB trace */}
               <svg
                 viewBox="0 0 24 120"
@@ -224,7 +224,7 @@ export function Skills() {
                         type="button"
                         onClick={() => handleToggle(key)}
                         aria-pressed={isSelected}
-                        className={`skill-node inline-flex items-center gap-2 rounded border px-3.5 py-2 font-mono text-xs transition-colors duration-150 sm:text-sm ${
+                        className={`skill-node inline-flex min-h-[44px] min-w-[44px] items-center gap-2 rounded border px-3.5 py-2 font-mono text-xs transition-colors duration-150 sm:text-sm ${
                           isSelected
                             ? 'border-accent bg-panel text-accent shadow-[0_0_16px_var(--accent-glow)]'
                             : 'border-border bg-bg text-text'

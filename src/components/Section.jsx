@@ -21,8 +21,8 @@ export function SectionHeading({ order, title, showDoodle = true }) {
   return (
     <div className="mb-8 border-b border-border pb-4">
       <p className="font-mono text-xs uppercase tracking-widest text-accent">{formattedOrder}</p>
-      <div className="mt-1 flex items-center gap-3">
-        <h2 className="font-heading text-2xl font-bold tracking-tight text-text sm:text-3xl">
+      <div className="mt-1 flex flex-wrap items-center gap-3">
+        <h2 className="min-w-0 break-words font-heading text-[clamp(1.5rem,4.5vw,1.875rem)] font-bold tracking-tight text-text">
           {title}
         </h2>
         {showDoodle && <Doodle order={order} />}

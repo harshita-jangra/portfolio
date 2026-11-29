@@ -26,7 +26,7 @@ export function ProfileCard({ platformName, url, index, shouldReduceMotion }) {
       }
 
   return (
-    <motion.li {...motionProps} className="h-full">
+    <motion.li {...motionProps} className="h-full min-w-0">
       <a
         href={url}
         target="_blank"

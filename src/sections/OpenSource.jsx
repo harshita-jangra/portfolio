@@ -57,7 +57,7 @@ export function OpenSource() {
 
       <motion.article
         {...motionProps}
-        className="relative rounded-xl border border-border bg-panel/50 p-6 sm:p-8"
+        className="relative min-w-0 break-words rounded-xl border border-border bg-panel/50 p-6 sm:p-8"
       >
         {/* Blueprint corner registration marks */}
         <span
@@ -102,7 +102,7 @@ export function OpenSource() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`View pull request #${item.number} on ${openSource.projectName} (opens in a new tab)`}
-                    className="inline-flex items-center gap-1.5 rounded border border-border bg-bg/70 px-3.5 py-1.5 font-mono text-xs text-text transition-colors duration-150 hover:border-accent hover:text-accent"
+                    className="inline-flex min-h-[44px] min-w-[44px] items-center gap-1.5 rounded border border-border bg-bg/70 px-3.5 py-2 font-mono text-xs text-text transition-colors duration-150 hover:border-accent hover:text-accent"
                   >
                     <span>PR #{item.number}</span>
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -128,8 +128,8 @@ export function OpenSource() {
                 aria-label={`${action.label} for ${openSource.projectName} (opens in a new tab)`}
                 className={
                   action.primary
-                    ? 'inline-flex items-center gap-1.5 rounded border border-accent bg-accent px-4 py-2 font-mono text-xs font-medium text-bg transition-opacity duration-150 hover:opacity-90'
-                    : 'inline-flex items-center gap-1.5 rounded border border-border bg-bg/70 px-4 py-2 font-mono text-xs font-medium text-text transition-colors duration-150 hover:border-accent hover:text-accent'
+                    ? 'inline-flex min-h-[44px] min-w-[44px] items-center gap-1.5 rounded border border-accent bg-accent px-4 py-2 font-mono text-xs font-medium text-bg transition-opacity duration-150 hover:opacity-90'
+                    : 'inline-flex min-h-[44px] min-w-[44px] items-center gap-1.5 rounded border border-border bg-bg/70 px-4 py-2 font-mono text-xs font-medium text-text transition-colors duration-150 hover:border-accent hover:text-accent'
                 }
               >
                 <span>{action.label}</span>
@@ -143,7 +143,7 @@ export function OpenSource() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="View more contributions on GitHub (opens in a new tab)"
-                className="ml-auto inline-flex items-center gap-1.5 font-mono text-xs text-muted underline decoration-border underline-offset-4 transition-colors duration-150 hover:text-accent hover:decoration-accent"
+                className="ml-auto inline-flex min-h-[44px] min-w-[44px] items-center gap-1.5 px-1 font-mono text-xs text-muted underline decoration-border underline-offset-4 transition-colors duration-150 hover:text-accent hover:decoration-accent"
               >
                 <span>More on GitHub</span>
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />

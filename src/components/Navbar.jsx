@@ -36,18 +36,18 @@ export function Navbar({ navItems, activeSection }) {
   const themeLabel = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-bg/80 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-border bg-bg/80 pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)] backdrop-blur-md">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <a
           href="#hero"
           aria-label={identity.name}
-          className="font-heading text-lg font-bold tracking-tight text-text transition-colors duration-150 hover:text-accent"
+          className="inline-flex min-h-[44px] items-center font-heading text-lg font-bold tracking-tight text-text transition-colors duration-150 hover:text-accent"
         >
           <span className="sm:hidden">{initials}</span>
           <span className="hidden sm:inline">{identity.name}</span>
         </a>
 
-        <nav aria-label="Primary" className="hidden items-center gap-6 md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-4 md:flex lg:gap-6">
           {navItems.map((item) => {
             const isActive = activeSection === item.id
             return (
@@ -55,7 +55,7 @@ export function Navbar({ navItems, activeSection }) {
                 key={item.id}
                 href={`#${item.id}`}
                 aria-current={isActive ? 'location' : undefined}
-                className={`font-mono text-xs tracking-wide transition-colors duration-150 ${
+                className={`inline-flex min-h-[44px] items-center px-1 font-mono text-xs tracking-wide transition-colors duration-150 ${
                   isActive ? 'text-accent' : 'text-muted hover:text-text'
                 }`}
               >
@@ -70,7 +70,7 @@ export function Navbar({ navItems, activeSection }) {
             type="button"
             onClick={toggleTheme}
             aria-label={themeLabel}
-            className="inline-flex h-9 w-9 items-center justify-center rounded border border-border bg-panel/60 text-text transition-colors duration-150 hover:text-accent"
+            className="inline-flex h-11 w-11 items-center justify-center rounded border border-border bg-panel/60 text-text transition-colors duration-150 hover:text-accent"
           >
             {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
@@ -81,7 +81,7 @@ export function Navbar({ navItems, activeSection }) {
             aria-expanded={menuOpen}
             aria-controls={MOBILE_MENU_ID}
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-9 w-9 items-center justify-center rounded border border-border bg-panel/60 text-text transition-colors duration-150 hover:text-accent md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded border border-border bg-panel/60 text-text transition-colors duration-150 hover:text-accent md:hidden"
           >
             {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -92,9 +92,9 @@ export function Navbar({ navItems, activeSection }) {
         <nav
           id={MOBILE_MENU_ID}
           aria-label="Mobile navigation"
-          className="border-t border-border bg-bg/95 px-4 py-4 backdrop-blur-md transition-opacity duration-150 md:hidden"
+          className="max-h-[calc(100svh-4rem-env(safe-area-inset-top))] overflow-y-auto border-t border-border bg-bg/95 px-4 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))] backdrop-blur-md transition-opacity duration-150 md:hidden"
         >
-          <ul className="flex flex-col gap-3">
+          <ul className="flex flex-col gap-2">
             {navItems.map((item) => {
               const isActive = activeSection === item.id
               return (
@@ -103,7 +103,7 @@ export function Navbar({ navItems, activeSection }) {
                     href={`#${item.id}`}
                     onClick={() => setMenuOpen(false)}
                     aria-current={isActive ? 'location' : undefined}
-                    className={`block py-1 font-mono text-sm transition-colors duration-150 ${
+                    className={`flex min-h-[44px] items-center py-2 font-mono text-sm transition-colors duration-150 ${
                       isActive ? 'text-accent' : 'text-muted hover:text-text'
                     }`}
                   >

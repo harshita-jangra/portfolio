@@ -33,7 +33,7 @@ export function EducationCard({ education = defaultEducation }) {
         <h3 className="font-mono text-xs uppercase tracking-widest text-accent">Education</h3>
       </div>
 
-      <div className="mt-4">
+      <div className="mt-4 min-w-0 break-words">
         <p className="font-heading text-xl font-bold text-text">{education.degree}</p>
         <p className="mt-1 text-sm text-muted">{education.college}</p>
       </div>
@@ -41,7 +41,7 @@ export function EducationCard({ education = defaultEducation }) {
       {/* Two-marker academic timeline: current year -> graduation year */}
       {(education.year || education.graduationYear) && (
         <div className="mt-5 border-t border-border pt-4">
-          <div className="flex items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             {education.year && (
               <div className="flex items-center gap-2">
                 <span

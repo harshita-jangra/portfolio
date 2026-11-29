@@ -3,7 +3,8 @@ import { identity } from '../data/site.js'
 
 const PORTRAIT_SRC = '/images/harshita-portrait.jpg'
 const PORTRAIT_SRCSET = '/images/harshita-portrait-small.jpg 500w, /images/harshita-portrait.jpg 1000w'
-const PORTRAIT_SIZES = '(max-width: 767px) 260px, 340px'
+const PORTRAIT_SIZES =
+  '(max-width: 639px) 260px, (max-width: 767px) 300px, (max-width: 1023px) 290px, 340px'
 
 /**
  * Blueprint-styled portrait frame showing a CSS pencil-sketch render by default

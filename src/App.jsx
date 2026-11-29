@@ -28,7 +28,7 @@ function App() {
   const activeSection = useActiveSection(SECTION_IDS)
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-bg text-text">
+    <div className="min-h-viewport relative flex flex-col bg-bg text-text">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:rounded focus:border focus:border-border focus:bg-panel focus:px-3 focus:py-2 focus:font-mono focus:text-sm focus:text-accent"

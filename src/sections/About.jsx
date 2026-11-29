@@ -40,7 +40,7 @@ export function About() {
 
       <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-start md:gap-8">
         {/* Left column: factual intro, learning pills, open-to items, direction, and note */}
-        <div className="space-y-8 md:col-span-7">
+        <div className="min-w-0 space-y-8 break-words md:col-span-7">
           {identity.intro && (
             <motion.p
               {...getMotionProps(0)}
@@ -135,7 +135,7 @@ export function About() {
         </div>
 
         {/* Right column: Education card */}
-        <motion.div {...getMotionProps(0.1)} className="md:col-span-5">
+        <motion.div {...getMotionProps(0.1)} className="min-w-0 md:col-span-5">
           <EducationCard education={education} />
         </motion.div>
       </div>
