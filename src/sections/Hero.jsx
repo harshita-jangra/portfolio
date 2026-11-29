@@ -36,7 +36,7 @@ export function Hero() {
         visible: { opacity: 1, y: 0, transition: { duration: 0 } },
       }
     : {
-        hidden: { opacity: 0, y: 14 },
+        hidden: { opacity: 1, y: 10 },
         visible: {
           opacity: 1,
           y: 0,
@@ -58,8 +58,8 @@ export function Hero() {
       <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-12 md:gap-8">
         {/* Photo column: first on mobile, right on desktop; includes 3D visual behind portrait */}
         <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
+          initial={shouldReduceMotion ? false : { opacity: 1, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={photoTransition}
           className="order-1 relative flex min-w-0 items-center justify-center overflow-hidden p-3 md:order-2 md:col-span-5 md:p-6"
         >
