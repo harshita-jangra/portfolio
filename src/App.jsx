@@ -4,6 +4,7 @@ import { Section, SectionHeading } from './components/Section.jsx'
 import { useActiveSection } from './hooks/useActiveSection.js'
 import { About } from './sections/About.jsx'
 import { Hero } from './sections/Hero.jsx'
+import { Skills } from './sections/Skills.jsx'
 
 const NAV_ITEMS = [
   { id: 'about', label: 'About' },
@@ -35,10 +36,7 @@ function App() {
 
         <About />
 
-        {/* temporary shell, replaced in a later prompt */}
-        <Section id="skills">
-          <SectionHeading order={2} title="Skills" />
-        </Section>
+        <Skills />
 
         {/* temporary shell, replaced in a later prompt */}
         <Section id="projects">
