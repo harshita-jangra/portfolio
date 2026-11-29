@@ -138,6 +138,11 @@
     border-color: var(--accent);
     box-shadow: 0 0 20px var(--accent-glow);
   }
+
+  .profile-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 18px var(--accent-glow);
+  }
 }
 
 @supports (mix-blend-mode: color-dodge) and (mix-blend-mode: screen) and (filter: blur(1px)) {

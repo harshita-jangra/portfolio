@@ -4,6 +4,8 @@ import { Section, SectionHeading } from './components/Section.jsx'
 import { useActiveSection } from './hooks/useActiveSection.js'
 import { About } from './sections/About.jsx'
 import { Hero } from './sections/Hero.jsx'
+import { OpenSource } from './sections/OpenSource.jsx'
+import { Profiles } from './sections/Profiles.jsx'
 import { Projects } from './sections/Projects.jsx'
 import { Skills } from './sections/Skills.jsx'
 
@@ -41,15 +43,9 @@ function App() {
 
         <Projects />
 
-        {/* temporary shell, replaced in a later prompt */}
-        <Section id="open-source">
-          <SectionHeading order={4} title="Open Source" />
-        </Section>
+        <OpenSource />
 
-        {/* temporary shell, replaced in a later prompt */}
-        <Section id="profiles">
-          <SectionHeading order={5} title="Profiles" />
-        </Section>
+        <Profiles />
 
         {/* temporary shell, replaced in a later prompt */}
         <Section id="contact">
