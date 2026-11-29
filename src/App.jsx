@@ -2,6 +2,7 @@ import { Footer } from './components/Footer.jsx'
 import { Navbar } from './components/Navbar.jsx'
 import { Section, SectionHeading } from './components/Section.jsx'
 import { useActiveSection } from './hooks/useActiveSection.js'
+import { Hero } from './sections/Hero.jsx'
 
 const NAV_ITEMS = [
   { id: 'about', label: 'About' },
@@ -29,12 +30,7 @@ function App() {
       <Navbar navItems={NAV_ITEMS} activeSection={activeSection} />
 
       <main id="main-content" className="blueprint-grid flex-1">
-        {/* temporary shell, replaced in a later prompt */}
-        <Section id="hero">
-          <h1 className="font-heading text-3xl font-bold tracking-tight text-text sm:text-4xl">
-            Hero
-          </h1>
-        </Section>
+        <Hero />
 
         {/* temporary shell, replaced in a later prompt */}
         <Section id="about">
