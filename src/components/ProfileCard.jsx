@@ -1,15 +1,6 @@
 import { motion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
-
-function extractHandle(url) {
-  try {
-    const { pathname } = new URL(url)
-    const segments = pathname.split('/').filter(Boolean)
-    return segments.length > 0 ? segments[segments.length - 1] : null
-  } catch {
-    return null
-  }
-}
+import { extractHandle } from '../utils/profileHandle.js'
 
 /**
  * Reusable coding-platform link card showing platform name and handle derived from the URL.
