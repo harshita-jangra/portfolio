@@ -3,7 +3,7 @@
 /* Bind Tailwind `dark:` utilities to [data-theme="dark"] on <html> */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* Dark mode ("Steel Blueprint") is the default theme */
+/* Dark futuristic theme is permanent */
 :root,
 [data-theme="dark"] {
   color-scheme: dark;
@@ -15,19 +15,6 @@
   --border: rgba(230, 233, 238, 0.14);
   --border-ui: rgba(230, 233, 238, 0.45);
   --accent-glow: rgba(79, 163, 255, 0.22);
-}
-
-/* Light mode overrides */
-[data-theme="light"] {
-  color-scheme: light;
-  --bg: #F2F4F7;
-  --panel: #E3E8EF;
-  --text: #0B0D10;
-  --muted: #4E5866;
-  --accent: #1D67C2;
-  --border: rgba(11, 13, 16, 0.14);
-  --border-ui: rgba(11, 13, 16, 0.46);
-  --accent-glow: rgba(31, 111, 209, 0.16);
 }
 
 /* Expose Steel Blueprint colours and font stacks as Tailwind v4 theme tokens */
@@ -244,14 +231,6 @@
   }
 }
 
-/* Smooth colour transition only while toggling theme (excludes 3D canvas) */
-html.theme-transitioning,
-html.theme-transitioning *:not(canvas) {
-  transition-property: background-color, color, border-color, fill, stroke !important;
-  transition-duration: 250ms !important;
-  transition-timing-function: ease-out !important;
-}
-
 /* Subtle press feedback using transform and opacity only */
 button:not(.portrait-toggle),
 a.rounded {
@@ -265,7 +244,23 @@ a.rounded:active {
   transform: scale(0.98);
 }
 
-/* Cursor glow orb styling using theme accent tokens */
+/* Subtle futuristic architectural micro-grid */
+.cosmic-micro-grid {
+  background-image:
+    linear-gradient(to right, rgba(245, 247, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 247, 255, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Smooth magnetic transition helper */
+[data-magnetic="true"] {
+  transition:
+    translate 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 150ms ease-out,
+    box-shadow 180ms ease-out,
+    border-color 180ms ease-out,
+    color 150ms ease-out;
+}
 .cursor-glow-orb {
   background: radial-gradient(
     circle,
@@ -274,10 +269,472 @@ a.rounded:active {
   );
 }
 
-[data-theme="light"] .cursor-glow-orb {
-  background: radial-gradient(
-    circle,
-    color-mix(in srgb, var(--accent) 10%, transparent) 0%,
-    transparent 68%
-  );
+/* Realistic 3D smoky frosted-glass panels & interactive bevelled skill chips */
+@layer components {
+  .glass-panel-3d {
+    position: relative;
+    background: linear-gradient(
+      148deg,
+      rgba(22, 33, 62, 0.58) 0%,
+      rgba(10, 15, 32, 0.44) 54%,
+      rgba(16, 24, 48, 0.54) 100%
+    );
+    -webkit-backdrop-filter: blur(22px) saturate(135%);
+    backdrop-filter: blur(22px) saturate(135%);
+    box-shadow:
+      inset 0 1px 0 rgba(245, 247, 255, 0.2),
+      inset 0 -22px 44px -22px rgba(4, 7, 16, 0.65),
+      0 24px 60px -18px rgba(3, 6, 16, 0.88),
+      0 0 36px -14px var(--glass-glow, rgba(54, 155, 255, 0.16));
+  }
+
+  .glass-panel-3d::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    background: var(
+      --glass-border-gradient,
+      linear-gradient(
+        135deg,
+        rgba(245, 247, 255, 0.28) 0%,
+        rgba(54, 155, 255, 0.36) 28%,
+        rgba(245, 247, 255, 0.06) 62%,
+        rgba(197, 31, 80, 0.24) 100%
+      )
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+
+  .glass-chip-3d {
+    position: relative;
+    background: linear-gradient(
+      145deg,
+      rgba(26, 38, 72, 0.56) 0%,
+      rgba(11, 17, 35, 0.48) 100%
+    );
+    -webkit-backdrop-filter: blur(14px) saturate(130%);
+    backdrop-filter: blur(14px) saturate(130%);
+    box-shadow:
+      inset 0 1px 0 rgba(245, 247, 255, 0.18),
+      0 10px 26px -12px rgba(3, 6, 16, 0.82);
+    transform-style: preserve-3d;
+    transition:
+      transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 220ms ease-out,
+      background 220ms ease-out;
+  }
+
+  .glass-chip-3d::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    background: linear-gradient(
+      135deg,
+      rgba(245, 247, 255, 0.24) 0%,
+      rgba(54, 155, 255, 0.22) 38%,
+      rgba(245, 247, 255, 0.05) 75%,
+      rgba(167, 139, 250, 0.2) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    transition: opacity 200ms ease-out;
+  }
+
+  .glass-chip-sheen {
+    background: radial-gradient(
+      150px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(245, 247, 255, 0.18) 0%,
+      var(--chip-glow, rgba(54, 155, 255, 0.14)) 42%,
+      transparent 74%
+    );
+  }
+}
+
+@keyframes skillsOrbDriftA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(28px, -22px, 0) scale(1.06);
+  }
+}
+
+@keyframes skillsOrbDriftB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-26px, 24px, 0) scale(1.05);
+  }
+}
+
+@keyframes glassPanelFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.skills-orb-a {
+  animation: skillsOrbDriftA 22s ease-in-out infinite;
+}
+
+.skills-orb-b {
+  animation: skillsOrbDriftB 26s ease-in-out infinite;
+}
+
+@media (min-width: 1024px) {
+  .skills-panel-float {
+    animation: glassPanelFloat 9s ease-in-out infinite;
+  }
+
+  .skills-panel-float-delayed {
+    animation: glassPanelFloat 10.5s ease-in-out 1.4s infinite;
+  }
+
+  .skills-panel-float-slow {
+    animation: glassPanelFloat 12s ease-in-out 2.6s infinite;
+  }
+}
+
+@keyframes envelopeFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes envelopeLightSweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.envelope-float {
+  animation: envelopeFloat 6.5s ease-in-out infinite;
+}
+
+.envelope-sweep-active {
+  animation: envelopeLightSweep 550ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .glass-chip-3d:hover {
+    box-shadow:
+      inset 0 1px 0 rgba(245, 247, 255, 0.34),
+      0 18px 36px -12px rgba(3, 6, 16, 0.92),
+      0 0 24px -6px var(--chip-glow, rgba(54, 155, 255, 0.34));
+  }
+}
+
+/* Hand-following 3D planetary orbital motion for 8 Coding Profiles (sharp, upright, zero text blur) */
+@keyframes profileOrbitNear {
+  0% {
+    offset-distance: 0%;
+    z-index: 36;
+    opacity: 1;
+    transform: perspective(1000px) scale(1.04) translateZ(34px) rotateY(-4deg) rotateX(2deg);
+  }
+  25% {
+    offset-distance: 25%;
+    z-index: 28;
+    opacity: 0.96;
+    transform: perspective(1000px) scale(0.97) translateZ(14px) rotateY(4deg) rotateX(-1.5deg);
+  }
+  50% {
+    offset-distance: 50%;
+    z-index: 22;
+    opacity: 0.9;
+    transform: perspective(1000px) scale(0.91) translateZ(-12px) rotateY(5deg) rotateX(-2deg);
+  }
+  75% {
+    offset-distance: 75%;
+    z-index: 30;
+    opacity: 0.97;
+    transform: perspective(1000px) scale(0.99) translateZ(18px) rotateY(-3deg) rotateX(1.5deg);
+  }
+  100% {
+    offset-distance: 100%;
+    z-index: 36;
+    opacity: 1;
+    transform: perspective(1000px) scale(1.04) translateZ(34px) rotateY(-4deg) rotateX(2deg);
+  }
+}
+
+@keyframes profileOrbitMid {
+  0% {
+    offset-distance: 0%;
+    z-index: 32;
+    opacity: 0.98;
+    transform: perspective(1000px) scale(1.0) translateZ(20px) rotateY(5deg) rotateX(-2deg);
+  }
+  25% {
+    offset-distance: 25%;
+    z-index: 25;
+    opacity: 0.93;
+    transform: perspective(1000px) scale(0.94) translateZ(4px) rotateY(-4deg) rotateX(2deg);
+  }
+  50% {
+    offset-distance: 50%;
+    z-index: 20;
+    opacity: 0.86;
+    transform: perspective(1000px) scale(0.88) translateZ(-18px) rotateY(-6deg) rotateX(2.5deg);
+  }
+  75% {
+    offset-distance: 75%;
+    z-index: 27;
+    opacity: 0.94;
+    transform: perspective(1000px) scale(0.95) translateZ(8px) rotateY(3deg) rotateX(-1.5deg);
+  }
+  100% {
+    offset-distance: 100%;
+    z-index: 32;
+    opacity: 0.98;
+    transform: perspective(1000px) scale(1.0) translateZ(20px) rotateY(5deg) rotateX(-2deg);
+  }
+}
+
+@keyframes profileOrbitDeep {
+  0% {
+    offset-distance: 0%;
+    z-index: 29;
+    opacity: 0.95;
+    transform: perspective(1000px) scale(0.96) translateZ(12px) rotateY(-6deg) rotateX(3deg);
+  }
+  25% {
+    offset-distance: 25%;
+    z-index: 21;
+    opacity: 0.89;
+    transform: perspective(1000px) scale(0.90) translateZ(-8px) rotateY(5deg) rotateX(-2deg);
+  }
+  50% {
+    offset-distance: 50%;
+    z-index: 18;
+    opacity: 0.84;
+    transform: perspective(1000px) scale(0.86) translateZ(-24px) rotateY(6deg) rotateX(-3deg);
+  }
+  75% {
+    offset-distance: 75%;
+    z-index: 24;
+    opacity: 0.91;
+    transform: perspective(1000px) scale(0.92) translateZ(0px) rotateY(-4deg) rotateX(2deg);
+  }
+  100% {
+    offset-distance: 100%;
+    z-index: 29;
+    opacity: 0.95;
+    transform: perspective(1000px) scale(0.96) translateZ(12px) rotateY(-6deg) rotateX(3deg);
+  }
+}
+
+@keyframes profilesAmbientMote {
+  0%,
+  100% {
+    opacity: 0.24;
+    transform: translate3d(0, 0, 0) scale(0.9);
+  }
+  50% {
+    opacity: 0.82;
+    transform: translate3d(4px, -10px, 0) scale(1.25);
+  }
+}
+
+.profiles-ambient-mote {
+  animation: profilesAmbientMote 5.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes profileMobileFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+.profile-mobile-float-0 {
+  animation: profileMobileFloat 5.5s ease-in-out infinite;
+}
+
+.profile-mobile-float-1 {
+  animation: profileMobileFloat 6.2s ease-in-out 0.6s infinite;
+}
+
+.profile-mobile-float-2 {
+  animation: profileMobileFloat 5.9s ease-in-out 1.1s infinite;
+}
+
+.profile-mobile-float-3 {
+  animation: profileMobileFloat 6.5s ease-in-out 0.3s infinite;
+}
+
+@media (min-width: 768px) {
+  .profile-mobile-float-0,
+  .profile-mobile-float-1,
+  .profile-mobile-float-2,
+  .profile-mobile-float-3 {
+    animation: none;
+  }
+
+  .profile-orbit-node {
+    position: absolute;
+    top: 0;
+    left: 0;
+    offset-rotate: 0deg;
+    offset-anchor: center center;
+    transform-style: preserve-3d;
+    animation-name: profileOrbitNear;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    transition: opacity 200ms ease-out;
+    will-change: transform, offset-distance;
+  }
+
+  .profile-orbit-near {
+    animation-name: profileOrbitNear;
+  }
+
+  .profile-orbit-mid {
+    animation-name: profileOrbitMid;
+  }
+
+  .profile-orbit-deep {
+    animation-name: profileOrbitDeep;
+  }
+
+  .profile-orbit-node:hover,
+  .profile-orbit-node:focus-within {
+    animation-play-state: paused !important;
+    z-index: 50 !important;
+    opacity: 1 !important;
+  }
+}
+
+@keyframes contactNodeFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 12px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .contact-node-float-0 {
+    animation: contactNodeFloat 6.2s ease-in-out infinite;
+  }
+
+  .contact-node-float-1 {
+    animation: contactNodeFloat 7.4s ease-in-out 0.8s infinite;
+  }
+
+  .contact-node-float-2 {
+    animation: contactNodeFloat 6.8s ease-in-out 1.4s infinite;
+  }
+
+  .contact-node-float-3 {
+    animation: contactNodeFloat 7.9s ease-in-out 0.4s infinite;
+  }
+
+  .contact-node-float-0:hover,
+  .contact-node-float-1:hover,
+  .contact-node-float-2:hover,
+  .contact-node-float-3:hover {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes orbitPacketFlow {
+  to {
+    stroke-dashoffset: -120;
+  }
+}
+
+.orbit-trail-flow {
+  animation: orbitPacketFlow 7s linear infinite;
+}
+
+/* Holographic orbital HUD fragment gentle drift */
+@keyframes hudFragmentFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(6px, -8px, 0) rotate(1.5deg);
+  }
+}
+
+.hud-fragment-float {
+  animation: hudFragmentFloat 7.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-orb-a,
+  .skills-orb-b,
+  .skills-panel-float,
+  .skills-panel-float-delayed,
+  .skills-panel-float-slow,
+  .envelope-float,
+  .envelope-sweep-active,
+  .profile-orbit-node,
+  .profile-mobile-float-0,
+  .profile-mobile-float-1,
+  .profile-mobile-float-2,
+  .profile-mobile-float-3,
+  .contact-node-float-0,
+  .contact-node-float-1,
+  .contact-node-float-2,
+  .contact-node-float-3,
+  .orbit-trail-flow,
+  .hud-fragment-float,
+  .profiles-ambient-mote {
+    animation: none !important;
+    transform: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+  }
+
+  .glass-chip-3d {
+    transform: none !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -11,7 +11,7 @@ export function PageTrace() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-y-0 left-3 z-0 hidden w-8 text-muted/35 xl:block"
+      className="pointer-events-none fixed inset-y-0 left-3 z-[6] hidden w-8 text-[#369BFF]/30 xl:block"
     >
       <svg
         viewBox="0 0 32 800"
