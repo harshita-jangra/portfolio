@@ -106,6 +106,97 @@
   background-size: 32px 32px;
 }
 
+/* Portrait pencil-sketch effect: falls back to real photo unless blend modes + filters are supported */
+.portrait-sketch-overlay {
+  display: none;
+}
+
+.portrait-hint-hover {
+  display: none;
+}
+
+.portrait-hint-touch {
+  display: inline;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .portrait-hint-hover {
+    display: inline;
+  }
+
+  .portrait-hint-touch {
+    display: none;
+  }
+}
+
+@supports (mix-blend-mode: color-dodge) and (mix-blend-mode: screen) and (filter: blur(1px)) {
+  .portrait-sketch-overlay {
+    display: block;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .portrait-toggle:hover .portrait-sketch-overlay {
+      opacity: 0;
+    }
+  }
+
+  .sketch-surface {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    isolation: isolate;
+    background-color: color-mix(in srgb, var(--accent) 10%, var(--bg));
+  }
+
+  [data-theme="dark"] .sketch-surface {
+    background-color: color-mix(in srgb, var(--panel) 84%, var(--bg));
+  }
+
+  .sketch-composite {
+    width: 100%;
+    height: 100%;
+    filter: contrast(1.42) brightness(0.98);
+    mix-blend-mode: multiply;
+  }
+
+  [data-theme="dark"] .sketch-composite {
+    filter: contrast(1.45) brightness(0.95) invert(1);
+    mix-blend-mode: screen;
+  }
+
+  .sketch-isolation {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    isolation: isolate;
+  }
+
+  .sketch-base {
+    filter: grayscale(100%) contrast(1.08);
+  }
+
+  .sketch-dodge {
+    position: absolute;
+    inset: 0;
+    filter: grayscale(100%) invert(100%) blur(3.5px);
+    mix-blend-mode: color-dodge;
+  }
+
+  .sketch-tint {
+    display: none;
+  }
+
+  [data-theme="dark"] .sketch-tint {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-color: color-mix(in srgb, var(--accent) 30%, var(--text));
+    mix-blend-mode: color;
+    opacity: 0.45;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
