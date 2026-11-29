@@ -52,3 +52,7 @@ export function getEmail() {
   if (!contact.user || !contact.domain) return null
   return `${contact.user}@${contact.domain}`
 }
+
+export const learning = ['DSA', 'GenAI', 'Data science']
+
+export const interests = ['Drawing']
